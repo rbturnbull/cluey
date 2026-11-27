@@ -17,19 +17,14 @@ jobs:
             echo "Missing file: cluey/cookiecutter/cookiecutter.json"
             exit 1
           fi
-      - name: Install poetry
-        run: pipx install poetry
-      - name: Install dependencies
-        uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: 3.11
-          cache: 'poetry'
-      - run: poetry install
+          enable-cache: true
+          python-version: "3.11"
       - name: Build library
-        run: poetry build
+        run: uv build
       - name: Publish library
         env:
-          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
-        run: |
-          poetry config pypi-token.pypi $PYPI_TOKEN
-          poetry publish
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
+        run: uv publish
