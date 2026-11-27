@@ -9,14 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive  # Ensure submodules are checked out
-      - name: Check cookiecutter present
-        run: |
-          if [ ! -f cluey/cookiecutter/cookiecutter.json ]; then
-            echo "Missing file: cluey/cookiecutter/cookiecutter.json"
-            exit 1
-          fi
       - name: Install uv
         uses: astral-sh/setup-uv@v6
         with:
