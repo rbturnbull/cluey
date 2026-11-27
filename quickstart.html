@@ -8,15 +8,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quickstart &mdash; cluey 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=01f34227"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=f281be69"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -94,12 +94,12 @@
 <h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
 <section id="installation">
 <h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<p>The software can be installed using <code class="docutils literal notranslate"><span class="pre">pip</span></code></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>cluey
+<p>The software can be installed using <code class="docutils literal notranslate"><span class="pre">uv</span></code></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>add<span class="w"> </span>cluey
 </pre></div>
 </div>
 <p>To install the latest version from the repository, you can use this command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/rbturnbull/cluey.git
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>add<span class="w"> </span>git+https://github.com/rbturnbull/cluey.git
 </pre></div>
 </div>
 <p>Documentation is available here: <a class="reference external" href="https://rbturnbull.github.io/cluey/">https://rbturnbull.github.io/cluey/</a></p>
@@ -110,15 +110,15 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cluey</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GreetApp</span><span class="p">(</span><span class="n">cluey</span><span class="o">.</span><span class="n">Cluey</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A minimal Cluey CLI app&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""A minimal Cluey CLI app"""</span>
 
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Greet a person by name&quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">""</span><span class="p">)):</span>
+<span class="w">        </span><span class="sd">"""Greet a person by name"""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">GreetApp</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -146,7 +146,7 @@
 </div>
 <p>You can also run the command programatically:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">app</span> <span class="o">=</span> <span class="n">GreetApp</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">app</span><span class="o">.</span><span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">app</span><span class="o">.</span><span class="n">greet</span><span class="p">(</span><span class="s2">"Alice"</span><span class="p">)</span>
 <span class="go">Hello, Alice!</span>
 </pre></div>
 </div>
@@ -156,20 +156,20 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cluey</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GreetApp</span><span class="p">(</span><span class="n">cluey</span><span class="o">.</span><span class="n">Cluey</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A minimal Cluey CLI app&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""A minimal Cluey CLI app"""</span>
 
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The name of the person to greet&quot;</span><span class="p">)):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Greet a person by name&quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The name of the person to greet"</span><span class="p">)):</span>
+<span class="w">        </span><span class="sd">"""Greet a person by name"""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!"</span><span class="p">)</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">flag</span><span class="p">(</span><span class="n">shortcut</span><span class="o">=</span><span class="s2">&quot;-v&quot;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">flag</span><span class="p">(</span><span class="n">shortcut</span><span class="o">=</span><span class="s2">"-v"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Show the version of this CLI&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;GreetApp version 0.1.0&quot;</span>
+<span class="w">        </span><span class="sd">"""Show the version of this CLI"""</span>
+        <span class="k">return</span> <span class="s2">"GreetApp version 0.1.0"</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">GreetApp</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -185,28 +185,28 @@ python<span class="w"> </span>cluey/examples/greet.py<span class="w"> </span>-v
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cluey</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ArithmeticApp</span><span class="p">(</span><span class="n">cluey</span><span class="o">.</span><span class="n">Cluey</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; Does basic arithmetic &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" Does basic arithmetic """</span>
 
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;A value to start with.&quot;</span><span class="p">),</span>
-        <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;A value to add.&quot;</span><span class="p">),</span>
+        <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"A value to start with."</span><span class="p">),</span>
+        <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"A value to add."</span><span class="p">),</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; Sums two values &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" Sums two values """</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">)</span>
 
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">subtract</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;A value to start with.&quot;</span><span class="p">),</span>
-        <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;A value to sub.&quot;</span><span class="p">),</span>
+        <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"A value to start with."</span><span class="p">),</span>
+        <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"A value to sub."</span><span class="p">),</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; Subtracts one value from another &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">""" Subtracts one value from another """</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">ArithmeticApp</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -226,13 +226,13 @@ python<span class="w"> </span>cluey/examples/arithmetic.py<span class="w"> </spa
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">StringTools</span><span class="p">(</span><span class="n">cluey</span><span class="o">.</span><span class="n">Cluey</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; Does simple string functions &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" Does simple string functions """</span>
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">lowercase</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">string</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The string to process.&quot;</span><span class="p">),</span>
+        <span class="n">string</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The string to process."</span><span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converts the string to lowercase.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Converts the string to lowercase."""</span>
         <span class="n">string</span> <span class="o">=</span> <span class="n">string</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">string</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">string</span>
@@ -240,30 +240,30 @@ python<span class="w"> </span>cluey/examples/arithmetic.py<span class="w"> </spa
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">string</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The string to process.&quot;</span><span class="p">),</span>
-        <span class="n">strip_accents</span><span class="p">:</span><span class="nb">bool</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Whether or not to strip accents.&quot;</span><span class="p">),</span>
-        <span class="n">ascii</span><span class="p">:</span><span class="nb">bool</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Whether or not to include only ascii characters.&quot;</span><span class="p">),</span>
+        <span class="n">string</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The string to process."</span><span class="p">),</span>
+        <span class="n">strip_accents</span><span class="p">:</span><span class="nb">bool</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Whether or not to strip accents."</span><span class="p">),</span>
+        <span class="n">ascii</span><span class="p">:</span><span class="nb">bool</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Whether or not to include only ascii characters."</span><span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cleans the given string.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Cleans the given string."""</span>
         <span class="k">if</span> <span class="n">strip_accents</span><span class="p">:</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="n">character</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s1">&#39;NFKD&#39;</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span>
+            <span class="n">string</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="n">character</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s1">'NFKD'</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">combining</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
             <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">ascii</span><span class="p">:</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">character</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">string</span> <span class="k">if</span> <span class="n">character</span><span class="o">.</span><span class="n">isascii</span><span class="p">())</span>
+            <span class="n">string</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">character</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">string</span> <span class="k">if</span> <span class="n">character</span><span class="o">.</span><span class="n">isascii</span><span class="p">())</span>
 
         <span class="nb">print</span><span class="p">(</span><span class="n">string</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">string</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">StringTools</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Now the optional arguments can be set via the command line:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cluey/examples/stringtools.py<span class="w"> </span>clean<span class="w"> </span><span class="s2">&quot;Café ☕️&quot;</span><span class="w"> </span>--strip-accents<span class="w"> </span>--ascii
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cluey/examples/stringtools.py<span class="w"> </span>clean<span class="w"> </span><span class="s2">"Café ☕️"</span><span class="w"> </span>--strip-accents<span class="w"> </span>--ascii
 
 Cafe
 </pre></div>
@@ -278,40 +278,40 @@ you are able to call one method from another and the function arguments get pass
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">StringTools</span><span class="p">(</span><span class="n">cluey</span><span class="o">.</span><span class="n">Cluey</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; Does simple string functions &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" Does simple string functions """</span>
 
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">string</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The string to process.&quot;</span><span class="p">),</span>
-        <span class="n">strip_accents</span><span class="p">:</span><span class="nb">bool</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Whether or not to strip accents.&quot;</span><span class="p">),</span>
-        <span class="n">ascii</span><span class="p">:</span><span class="nb">bool</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Whether or not to include only ascii characters.&quot;</span><span class="p">),</span>
+        <span class="n">string</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The string to process."</span><span class="p">),</span>
+        <span class="n">strip_accents</span><span class="p">:</span><span class="nb">bool</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Whether or not to strip accents."</span><span class="p">),</span>
+        <span class="n">ascii</span><span class="p">:</span><span class="nb">bool</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Whether or not to include only ascii characters."</span><span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cleans the given string.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Cleans the given string."""</span>
         <span class="k">if</span> <span class="n">strip_accents</span><span class="p">:</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="n">character</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s1">&#39;NFKD&#39;</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span>
+            <span class="n">string</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="n">character</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s1">'NFKD'</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">combining</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
             <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">ascii</span><span class="p">:</span>
-            <span class="n">string</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">character</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">string</span> <span class="k">if</span> <span class="n">character</span><span class="o">.</span><span class="n">isascii</span><span class="p">())</span>
+            <span class="n">string</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">character</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">string</span> <span class="k">if</span> <span class="n">character</span><span class="o">.</span><span class="n">isascii</span><span class="p">())</span>
 
         <span class="nb">print</span><span class="p">(</span><span class="n">string</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">string</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s1">&#39;clean&#39;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s1">'clean'</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">count_vowels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Counts the number of vowels in the string.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Counts the number of vowels in the string."""</span>
 
         <span class="n">string</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clean</span><span class="p">(</span><span class="n">string</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
 
-        <span class="n">result</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">string</span> <span class="k">if</span> <span class="n">character</span> <span class="ow">in</span> <span class="s1">&#39;aeiou&#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Vowels:&quot;</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">string</span> <span class="k">if</span> <span class="n">character</span> <span class="ow">in</span> <span class="s1">'aeiou'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Vowels:"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">result</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">StringTools</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -340,7 +340,7 @@ Counts<span class="w"> </span>the<span class="w"> </span>number<span class="w"> 
 ╰─────────────────────────────────────────────────────────────────╯
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cluey/examples/stringtools.py<span class="w"> </span>count-vowels<span class="w"> </span><span class="s2">&quot;Café ☕️&quot;</span><span class="w"> </span>--strip-accents
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cluey/examples/stringtools.py<span class="w"> </span>count-vowels<span class="w"> </span><span class="s2">"Café ☕️"</span><span class="w"> </span>--strip-accents
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Cafe
@@ -354,42 +354,42 @@ Vowels:<span class="w"> </span><span class="m">2</span>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cluey</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MLApp</span><span class="p">(</span><span class="n">cluey</span><span class="o">.</span><span class="n">Cluey</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A simple machine learning style CLI&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""A simple machine learning style CLI"""</span>
 
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">method</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_batches</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;List of items to process&quot;</span><span class="p">),</span>
+        <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Argument</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"List of items to process"</span><span class="p">),</span>
         <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span>
             <span class="mi">2</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Batch size for training and evaluation&quot;</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Batch size for training and evaluation"</span>
         <span class="p">),</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Split items into batches (not a command).&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Split items into batches (not a command)."""</span>
         <span class="n">batches</span> <span class="o">=</span> <span class="p">[</span>
             <span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">batch_size</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">),</span> <span class="n">batch_size</span><span class="p">)</span>
         <span class="p">]</span>
         <span class="k">return</span> <span class="n">batches</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">&quot;get_batches&quot;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">"get_batches"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Train a model in batches.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Train a model in batches."""</span>
         <span class="n">batches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_batches</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Training on </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Training on </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">batches</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Training on batch: </span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Training on batch: </span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">&quot;get_batches&quot;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">"get_batches"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate a model in batches.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Evaluate a model in batches."""</span>
         <span class="n">batches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_batches</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Evaluating </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches:&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Evaluating </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches:"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">batches</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Evaluating on batch: </span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Evaluating on batch: </span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">MLApp</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -408,15 +408,15 @@ Usage:<span class="w"> </span>ml.py<span class="w"> </span><span class="o">[</sp
 
 $<span class="w"> </span>python<span class="w"> </span>cluey/examples/ml.py<span class="w"> </span>train<span class="w"> </span>A<span class="w"> </span>B<span class="w"> </span>C<span class="w"> </span>D<span class="w"> </span>E
 Training<span class="w"> </span>on<span class="w"> </span><span class="m">3</span><span class="w"> </span>batches
-Training<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">&#39;A&#39;</span>,<span class="w"> </span><span class="s1">&#39;B&#39;</span><span class="o">]</span>
-Training<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">&#39;C&#39;</span>,<span class="w"> </span><span class="s1">&#39;D&#39;</span><span class="o">]</span>
-Training<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">&#39;E&#39;</span><span class="o">]</span>
+Training<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">'A'</span>,<span class="w"> </span><span class="s1">'B'</span><span class="o">]</span>
+Training<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">'C'</span>,<span class="w"> </span><span class="s1">'D'</span><span class="o">]</span>
+Training<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">'E'</span><span class="o">]</span>
 
 $<span class="w"> </span>python<span class="w"> </span>cluey/examples/ml.py<span class="w"> </span>evaluate<span class="w"> </span>F<span class="w"> </span>G<span class="w"> </span>H<span class="w"> </span>I<span class="w"> </span>J<span class="w"> </span>K<span class="w"> </span>L<span class="w"> </span>M<span class="w"> </span>--batch-size<span class="w"> </span><span class="m">3</span>
 Evaluating<span class="w"> </span><span class="m">3</span><span class="w"> </span>batches:
-Evaluating<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">&#39;F&#39;</span>,<span class="w"> </span><span class="s1">&#39;G&#39;</span>,<span class="w"> </span><span class="s1">&#39;H&#39;</span><span class="o">]</span>
-Evaluating<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">&#39;I&#39;</span>,<span class="w"> </span><span class="s1">&#39;J&#39;</span>,<span class="w"> </span><span class="s1">&#39;K&#39;</span><span class="o">]</span>
-Evaluating<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">&#39;L&#39;</span>,<span class="w"> </span><span class="s1">&#39;M&#39;</span><span class="o">]</span>
+Evaluating<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">'F'</span>,<span class="w"> </span><span class="s1">'G'</span>,<span class="w"> </span><span class="s1">'H'</span><span class="o">]</span>
+Evaluating<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">'I'</span>,<span class="w"> </span><span class="s1">'J'</span>,<span class="w"> </span><span class="s1">'K'</span><span class="o">]</span>
+Evaluating<span class="w"> </span>on<span class="w"> </span>batch:<span class="w"> </span><span class="o">[</span><span class="s1">'L'</span>,<span class="w"> </span><span class="s1">'M'</span><span class="o">]</span>
 </pre></div>
 </div>
 </section>
@@ -428,18 +428,18 @@ Evaluating<span class="w"> </span>on<span class="w"> </span>batch:<span class="w
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ExtendedMLApp</span><span class="p">(</span><span class="n">MLApp</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extends MLApp with an extra command&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Extends MLApp with an extra command"""</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">&quot;get_batches&quot;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">"get_batches"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stats</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Show batch statistics.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Show batch statistics."""</span>
         <span class="n">batches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_batches</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">batches</span><span class="p">]</span>
         <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches; sizes=</span><span class="si">{</span><span class="n">sizes</span><span class="si">}</span><span class="s2">; total_items=</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches; sizes=</span><span class="si">{</span><span class="n">sizes</span><span class="si">}</span><span class="s2">; total_items=</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">ExtendedMLApp</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -471,30 +471,30 @@ $<span class="w"> </span>python<span class="w"> </span>cluey/examples/extendedml
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ExtendedMLApp</span><span class="p">(</span><span class="n">MLApp</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extends MLApp with an extra command&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Extends MLApp with an extra command"""</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">method</span><span class="p">(</span><span class="s1">&#39;super&#39;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">method</span><span class="p">(</span><span class="s1">'super'</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_batches</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">lowercase</span><span class="p">:</span><span class="nb">bool</span><span class="o">=</span><span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Whether or not to lowercase items.&quot;</span><span class="p">),</span>
+        <span class="n">lowercase</span><span class="p">:</span><span class="nb">bool</span><span class="o">=</span><span class="n">cluey</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Whether or not to lowercase items."</span><span class="p">),</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Split items into batches and optionally lowercase them.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Split items into batches and optionally lowercase them."""</span>
         <span class="n">batches</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_batches</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">lowercase</span><span class="p">:</span>
             <span class="n">batches</span> <span class="o">=</span> <span class="p">[[</span><span class="n">item</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">]</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">batches</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">batches</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">&quot;get_batches&quot;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">"get_batches"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stats</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Show batch statistics.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Show batch statistics."""</span>
         <span class="n">batches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_batches</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">batches</span><span class="p">]</span>
         <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches; sizes=</span><span class="si">{</span><span class="n">sizes</span><span class="si">}</span><span class="s2">; total_items=</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches; sizes=</span><span class="si">{</span><span class="n">sizes</span><span class="si">}</span><span class="s2">; total_items=</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">ExtendedMLApp</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -503,7 +503,7 @@ $<span class="w"> </span>python<span class="w"> </span>cluey/examples/extendedml
 <h2>Adding executable script using Poetry<a class="headerlink" href="#adding-executable-script-using-poetry" title="Link to this heading"></a></h2>
 <p>If you use Poetry as your package manager, you can add an executable script to your project by modifying the <cite>pyproject.toml</cite> file:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.poetry.scripts]</span>
-<span class="n">cluey-example-extendedml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cluey.examples.extendedml:ExtendedMLApp.main&quot;</span>
+<span class="n">cluey-example-extendedml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cluey.examples.extendedml:ExtendedMLApp.main"</span>
 </pre></div>
 </div>
 <p>This will create a command-line script named <cite>cluey-example-extendedml</cite> that runs the <cite>ExtendedMLApp</cite> application.</p>
@@ -516,41 +516,41 @@ $<span class="w"> </span>python<span class="w"> </span>cluey/examples/extendedml
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ProductionMLApp</span><span class="p">(</span><span class="n">MLApp</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extends MLApp with an extra command&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Extends MLApp with an extra command"""</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">&quot;get_batches&quot;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="s2">"get_batches"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Predict using model in batches.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Predict using model in batches."""</span>
         <span class="n">batches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_batches</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Evaluating </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches:&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Evaluating </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span><span class="si">}</span><span class="s2"> batches:"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">batches</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Evaluating on batch: </span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Evaluating on batch: </span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">tool</span><span class="p">(</span><span class="s2">&quot;super&quot;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">tool</span><span class="p">(</span><span class="s2">"super"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Train the model.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Train the model."""</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="nd">@cluey</span><span class="o">.</span><span class="n">tool</span><span class="p">(</span><span class="s2">&quot;super&quot;</span><span class="p">)</span>
+    <span class="nd">@cluey</span><span class="o">.</span><span class="n">tool</span><span class="p">(</span><span class="s2">"super"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate the model.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Evaluate the model."""</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="nd">@cluey</span><span class="o">.</span><span class="n">tool</span><span class="p">()</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cite</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cite this model.&quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please cite the paper: Turnbull, Robert, &#39;Cluey: A Command Line Utility for Engineers and You&#39;, Fantastic Journal (2025), 1–25.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Cite this model."""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Please cite the paper: Turnbull, Robert, 'Cluey: A Command Line Utility for Engineers and You', Fantastic Journal (2025), 1–25."</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">ProductionMLApp</span><span class="p">()</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>This overrides the <code class="docutils literal notranslate"><span class="pre">train</span></code> and <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> commands to turn them into tools instead of being on the main CLI. Then it adds a new tool.
 You can create executables for both the main app and the tools app using Poetry:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.poetry.scripts]</span>
-<span class="n">cluey-example-productionml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cluey.examples.productionml:ProductionMLApp.main&quot;</span>
-<span class="n">cluey-example-productionml-tools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cluey.examples.productionml:ProductionMLApp.tools&quot;</span>
+<span class="n">cluey-example-productionml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cluey.examples.productionml:ProductionMLApp.main"</span>
+<span class="n">cluey-example-productionml-tools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cluey.examples.productionml:ProductionMLApp.tools"</span>
 </pre></div>
 </div>
 <p>This allows the following:</p>
