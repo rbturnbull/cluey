@@ -4,7 +4,7 @@ from typing import Any, Callable
 from dataclasses import dataclass
 import copy
 from inspect import signature, Parameter
-import click
+from contextvars import ContextVar
 import typer
 from typer.models import OptionInfo
 from typer.core import TyperCommand
@@ -12,14 +12,47 @@ from rich.console import Console
 
 console = Console()
 
+# The options given explicitly on the command line for the command being invoked.
+# Set by `CLICommand.invoke` and read (once) by the first `Method` that the command calls.
+_COMMAND_LINE_OPTIONS_KEY = "cluey.command_line_options"
+_command_line_options: ContextVar[dict | None] = ContextVar("cluey_command_line_options", default=None)
+
 def make_flag_function(attr: Callable) -> Callable:
-    def run_flag_function(ctx, param, value):
+    def run_flag_function(value: bool):
         if value:
             result = attr()
             if result is not None:
                 console.print(result.strip())
             raise typer.Exit()
     return run_flag_function
+
+
+def make_flag_option(param_decls: list[str], help: str | None, callback: Callable) -> Any:
+    """
+    Create an eager boolean flag option (such as ``--version``) that runs ``callback`` when given.
+
+    The option is built by Typer itself from ``typer.Option`` on a single-command app, rather than
+    by constructing Typer's or Click's option classes directly. Their constructors are internal and
+    change between Typer versions (e.g. Typer 0.27 bundled its own copy of Click and Typer 0.29
+    added a required ``type_descriptor`` argument to ``TyperOption``).
+    """
+    flag_app = typer.Typer(add_completion=False)
+
+    @flag_app.command()
+    def flag_command(
+        value: bool = typer.Option(
+            False,
+            *param_decls,
+            is_eager=True,
+            expose_value=False,
+            help=help,
+            callback=callback,
+        ),
+    ):
+        pass
+
+    [option] = typer.main.get_command(flag_app).params
+    return option
 
 
 class ClueyTyper(typer.Typer):
@@ -33,7 +66,7 @@ class ClueyTyper(typer.Typer):
         super().__init__(pretty_exceptions_enable=pretty_exceptions_enable, add_completion=add_completion, **kwargs)
         self.cliapp = cliapp
 
-    def getcommand(self) -> click.Command:
+    def getcommand(self):
         command = typer.main.get_command(self)
         self.patch_command(command)
         return command
@@ -62,7 +95,7 @@ class ClueyTyper(typer.Typer):
             )
             raise e
 
-    def patch_command(self, cmd: click.Command) -> click.Command:
+    def patch_command(self, cmd):
         flag_index = 0
         for attr_name in dir(self.cliapp):
             attr = getattr(self.cliapp, attr_name)
@@ -83,11 +116,8 @@ class ClueyTyper(typer.Typer):
                 
             cmd.params.insert(
                 flag_index,
-                click.Option(
+                make_flag_option(
                     option_params,
-                    is_flag=True,
-                    is_eager=True,
-                    expose_value=False,
                     help=(attr.__doc__ or "").strip().splitlines()[0] if attr.__doc__ else None,
                     callback=make_flag_function(attr),
                 )
@@ -131,9 +161,20 @@ class Method():
             if key not in func_kwargs and isinstance(value.default, OptionInfo):
                 func_kwargs[key] = value.default.default
 
+        # When called by a command line, record the options that were given explicitly.
+        # Only the first method called by the command takes them, so methods it calls record their own arguments.
+        command_line_options = _command_line_options.get()
+        if command_line_options is not None:
+            _command_line_options.set(None)
+
         if not hasattr(self.obj, 'original_kwargs'):
             self.obj.original_kwargs = dict()
-        self.obj.original_kwargs[self.__name__] = kwargs['opts'] if 'opts' in kwargs else original_kwargs
+        if 'opts' in kwargs:
+            self.obj.original_kwargs[self.__name__] = kwargs['opts']
+        elif command_line_options is not None:
+            self.obj.original_kwargs[self.__name__] = command_line_options
+        else:
+            self.obj.original_kwargs[self.__name__] = original_kwargs
         return func_kwargs
 
     def __call__(self, *args, **kwargs):
@@ -192,9 +233,17 @@ class CLICommand(TyperCommand):
         # Save Options given
         parser = self.make_parser(ctx)
         opts, _, _ = parser.parse_args(args=original_args)
-        ctx.params['opts'] = opts
-        
+        # Keep these out of ctx.params: Typer >= 0.29 only passes declared parameters to the callback.
+        ctx.meta[_COMMAND_LINE_OPTIONS_KEY] = opts
+
         return result
+
+    def invoke(self, ctx):
+        token = _command_line_options.set(ctx.meta.get(_COMMAND_LINE_OPTIONS_KEY))
+        try:
+            return super().invoke(ctx)
+        finally:
+            _command_line_options.reset(token)
 
 
 def clone_function(f):

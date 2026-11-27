@@ -1,12 +1,11 @@
 import sys
 from unittest.mock import Mock
 
-import click
-from click.testing import CliRunner
 import pytest
 import typer
 
-from cluey.cli import Cluey, ClueyTyper, flag, method
+from cluey.cli import Cluey, ClueyTyper, flag, main, method
+from cluey.testing import CliRunner
 
 
 @pytest.mark.parametrize("hook", [sys.__excepthook__, typer.main.except_hook])
@@ -96,12 +95,16 @@ def test_patch_command_normalizes_flag_shortcut(shortcut):
         def version(self):
             return "Version 1.0"
 
+        @main
+        def run(self):
+            """Run the app."""
+
     app = FlagCluey()
-    command = click.Command("example")
-    app.main_app.patch_command(command)
+    command = app.main_app.getcommand()
 
     assert command.params[0].opts == ["--version", "-v"]
-    result = CliRunner().invoke(command, ["-v"])
+    assert command.params[0].secondary_opts == []
+    result = CliRunner().invoke(app.main_app, ["-v"])
     assert result.exit_code == 0
     assert "Version 1.0" in result.output
 
@@ -163,3 +166,47 @@ def test_multiple_instances():
     new_base_app = BaseCluey()
     with pytest.raises(NotImplementedError):
         new_base_app.add_one(42)
+
+
+class OptionsCluey(Cluey):
+    @main
+    def run(self, alpha: int = 1, beta: str = "b"):
+        """Run the app."""
+        print(f"alpha={alpha} beta={beta} helper={self.helper(gamma=4)}")
+
+    @method
+    def helper(self, gamma: int = 3):
+        return gamma
+
+    @flag
+    def hello(self) -> str:
+        """Print a greeting."""
+        return "hello from the flag"
+
+
+def test_invoke_records_command_line_options():
+    # Running a command (not just --help) records only the options given on the command line
+    app = OptionsCluey()
+    result = CliRunner().invoke(app.main_app, ["--alpha", "5"])
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert result.output.strip() == "alpha=5 beta=b helper=4"
+    assert set(app.original_kwargs["run"]) == {"alpha"}
+    # Methods called from within the command record their own arguments
+    assert app.original_kwargs["helper"] == {"gamma": 4}
+
+    # A direct Python call afterwards is not affected by the earlier command line
+    app.run(beta="c")
+    assert app.original_kwargs["run"] == {"beta": "c"}
+
+
+def test_flag_option():
+    app = OptionsCluey()
+    result = CliRunner().invoke(app.main_app, ["--hello"])
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert result.output.strip() == "hello from the flag"
+
+    help_text = CliRunner().invoke(app.main_app, ["--help"]).output
+    assert "--hello" in help_text
+    assert "Print a greeting." in help_text
+    assert "--no-hello" not in help_text
+

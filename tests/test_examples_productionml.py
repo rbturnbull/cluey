@@ -38,9 +38,9 @@ def test_tools_cli_lists_train_evaluate_cite():
         assert cmd in out
     assert "Commands" in out
     assert re.search(r"cite\s+Cite this model\.", out)
-    assert "evaluate   Evaluate the model." in out
-    assert "predict    Predict using model in batches" in out
-    assert "train      Train the model." in out
+    assert re.search(r"evaluate\s+Evaluate the model\.", out)
+    assert re.search(r"predict\s+Predict using model in batches", out)
+    assert re.search(r"train\s+Train the model\.", out)
 
 
 def test_tools_train_and_evaluate_delegate_and_accept_options():
