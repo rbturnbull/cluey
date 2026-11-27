@@ -42,17 +42,17 @@ Documentation at https://rbturnbull.github.io/cluey/
 Installation
 =======================
 
-The software can be installed using ``pip``
+The software can be installed using ``uv``
 
 .. code-block:: bash
 
-    pip install cluey
+    uv add cluey
 
 To install the latest version from the repository, you can use this command:
 
 .. code-block:: bash
 
-    pip install git+https://github.com/rbturnbull/cluey.git
+    uv add git+https://github.com/rbturnbull/cluey.git
 
 Documentation is available here: https://rbturnbull.github.io/cluey/
 

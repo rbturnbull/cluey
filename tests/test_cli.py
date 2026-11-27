@@ -210,3 +210,10 @@ def test_flag_option():
     assert "Print a greeting." in help_text
     assert "--no-hello" not in help_text
 
+
+def test_runner_splits_string_arguments_like_a_shell():
+    app = OptionsCluey()
+    result = CliRunner().invoke(app.main_app, "--alpha 2 --beta 'two words'")
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert result.output.strip() == "alpha=2 beta=two words helper=4"
+

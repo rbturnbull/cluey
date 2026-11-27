@@ -1,4 +1,5 @@
 from typing import IO, Any, Mapping, Optional, Sequence, Union
+import shlex
 from unittest import mock
 
 import typer.testing
@@ -29,7 +30,8 @@ class CliRunner(TyperCliRunner):
         merged_env = {**default_env, **(env or {})}
 
         if isinstance(args, str):
-            args = args.split()
+            # Split like a shell, so quoted arguments stay together (as Click's and Typer's runners do)
+            args = shlex.split(args)
 
         # Typer's runner builds the command with `typer.main.get_command`, which every version of
         # `typer.testing` calls through its module-level `_get_command`. Give it the patched command instead.
