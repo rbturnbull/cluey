@@ -1,14 +1,14 @@
 [project]
 name = "cluey"
-version = "0.2.0"
+version = "0.2.1"
 description = "Build clever, class-based command line apps with minimal boilerplate."
 authors = [{name = "Robert Turnbull", email = "robert.turnbull@unimelb.edu.au"}]
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 readme = "README.rst"
 requires-python = ">=3.10,<4.0"
 dependencies = ["typer>=0.4.0", "rich>=10.16.1"]
 classifiers = [
-    "License :: OSI Approved :: Apache Software License",
     "Intended Audience :: Science/Research",
     "Topic :: Software Development :: Libraries :: Application Frameworks",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -56,5 +56,13 @@ testpaths = [
 ]
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "cluey",
+    "tests",
+    "README.rst",
+    "LICENSE",
+]
