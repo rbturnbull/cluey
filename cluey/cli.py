@@ -49,7 +49,7 @@ def make_flag_option(param_decls: list[str], help: str | None, callback: Callabl
             callback=callback,
         ),
     ):
-        pass
+        """Never invoked: this command exists only so Typer builds the option."""
 
     [option] = typer.main.get_command(flag_app).params
     return option
@@ -169,9 +169,7 @@ class Method():
 
         if not hasattr(self.obj, 'original_kwargs'):
             self.obj.original_kwargs = dict()
-        if 'opts' in kwargs:
-            self.obj.original_kwargs[self.__name__] = kwargs['opts']
-        elif command_line_options is not None:
+        if command_line_options is not None:
             self.obj.original_kwargs[self.__name__] = command_line_options
         else:
             self.obj.original_kwargs[self.__name__] = original_kwargs
